@@ -1,6 +1,7 @@
 from selenium.webdriver.common.by import By
 from pages.base_page import BasePage
 import allure
+from data.urls import Urls
 
 class LoginPage(BasePage):
     
@@ -10,7 +11,7 @@ class LoginPage(BasePage):
 
     @allure.step("Открываем страницу логина")
     def open(self, url):
-        self.driver.get(url)
+        self.open_url(url)
 
     @allure.step("Кликаем ссылку Восстановить пароль")
     def click_forgot_password(self):
@@ -18,4 +19,4 @@ class LoginPage(BasePage):
         
     @allure.step("Проверяем, что страница логина открыта (по URL)")
     def is_open(self):
-        return "/login" in self.driver.current_url or "/auth/login" in self.driver.current_url
+        return self.is_on_page(Urls.PATH_LOGIN)

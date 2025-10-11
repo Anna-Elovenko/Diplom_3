@@ -1,0 +1,1 @@
+{"uuid": "8db3e695-e612-41b4-a00b-168d5dd1b635", "children": ["8a6b4a39-5971-4608-86b2-e5bbc025a5a2"], "befores": [{"name": "create_order", "status": "passed", "steps": [{"name": "Получение списка ингредиентов", "status": "passed", "start": 1760161694530, "stop": 1760161694761}], "start": 1760161694529, "stop": 1760161694761}], "start": 1760161694529, "stop": 1760161701922}

@@ -1,9 +1,7 @@
 import allure
 from selenium.webdriver.common.by import By
 from pages.base_page import BasePage
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
-from selenium.common.exceptions import TimeoutException
+
 
 class MainPage(BasePage):
 
@@ -13,7 +11,7 @@ class MainPage(BasePage):
     ORDER_FEED_TAB = (By.XPATH, "//a[@href='/feed' and .//p[text()='Лента Заказов']]")
 
     def open(self, url):
-        self.driver.get(url)
+        self.open_url(url)
     
     @allure.step("Переходим в личный кабинет")
     def go_to_account(self):
@@ -27,9 +25,6 @@ class MainPage(BasePage):
     def go_to_order_feed(self):
         self.click(self.ORDER_FEED_TAB)
 
-    def _wait_url_contains(self, substring, timeout):
-        try:
-            WebDriverWait(self.driver, timeout).until(EC.url_contains(substring))
-            return True
-        except TimeoutException:
-            return False
+    @allure.step("Проверяем, что URL содержит '{substring}'")
+    def is_url_contains(self, substring: str, timeout: int = 5) -> bool:
+        return self.wait_for_url_contains(substring, timeout)

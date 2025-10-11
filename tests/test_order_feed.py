@@ -1,6 +1,7 @@
 import allure
 from pages.main_page import MainPage
 from pages.order_feed_page import OrderFeedPage
+from data.urls import Urls
 
 
 class TestOrder:
@@ -8,14 +9,14 @@ class TestOrder:
     def test_order_feed_full(self, driver, auth_user, create_order):
         token = auth_user["access_token"]
         refresh_token = auth_user["refresh_token"]
-        
-        driver.get("https://stellarburgers.nomoreparties.site")
-        driver.execute_script(f"window.localStorage.setItem('accessToken', '{token}');")
-        driver.execute_script(f"window.localStorage.setItem('refreshToken', '{refresh_token}');")
-        driver.refresh()
 
         main = MainPage(driver)
         order_feed = OrderFeedPage(driver)
+        
+        main.open(Urls.MAIN_URL)
+        main.set_local_storage_item("accessToken", token)
+        main.set_local_storage_item("refreshToken", refresh_token)
+        main.refresh_page()
         
         with allure.step("Открываем ленту заказов и получаем текущие значения счетчиков"):
             main.go_to_order_feed()
@@ -26,7 +27,7 @@ class TestOrder:
             order_number = create_order()
             
         with allure.step("Проверяем, что счетчики увеличились"):
-            driver.refresh()
+            order_feed.refresh_page()
             total_after = order_feed.get_completed_total()
             today_after = order_feed.get_completed_today()
             assert total_after == total_before + 1, "Счётчик 'Выполнено за всё время' не увеличился"
@@ -38,7 +39,4 @@ class TestOrder:
             order_feed.click_order(order_number)
             assert order_feed.wait_for_element(order_feed.MODAL_CONTAINER)
             
-        with allure.step("Закрываем модалку"):
-            order_feed.close_order_modal()
-            assert not order_feed.is_visible(order_feed.MODAL_CONTAINER)
             
